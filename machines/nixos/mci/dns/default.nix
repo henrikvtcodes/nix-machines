@@ -1,6 +1,5 @@
 {config, ...}: {
   systemd.services.knot = {
-    restartIfChanged = false;
     reloadTriggers = [
       config.environment.etc."knot/knot.conf".source
       ./251.103.155.in-addr.arpa.zone
