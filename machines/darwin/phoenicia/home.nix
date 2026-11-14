@@ -27,6 +27,39 @@
       commit.gpgsign = true;
     };
 
+    ssh = {
+      enable = true;
+
+      # OrbStack's include must come before any Host blocks; home-manager
+      # emits includes first (~ is expanded by OpenSSH since 7.3)
+      includes = [ "~/.orbstack/ssh/config" ];
+
+      extraConfig = ''
+        Host *
+          IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+          PasswordAuthentication yes
+          LogLevel ERROR
+      '';
+
+      matchBlocks = {
+        "github.com" = { user = "git"; };
+        "*.as215207.net" = { user = "admin"; };
+        "barnegat*" = { port = 69; };
+        "ashokan*" = { port = 69; };
+        "*mci*" = { port = 69; };
+        "*.uvm.edu" = { user = "hvantass"; };
+        silk = {
+          hostname = "w3.uvm.edu";
+          user = "hvantass";
+        };
+        vacc = {
+          hostname = "login.vacc.uvm.edu";
+          user = "hvantass";
+          port = 22;
+        };
+      };
+    };
+
     ghostty = {
       # ghostty isn't built by nixpkgs for aarch64-darwin; managing the
       # config declaratively while installing the app via the regular dmg
