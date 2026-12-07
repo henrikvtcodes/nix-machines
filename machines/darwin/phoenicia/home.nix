@@ -32,7 +32,7 @@
 
       # OrbStack's include must come before any Host blocks; home-manager
       # emits includes first (~ is expanded by OpenSSH since 7.3)
-      includes = [ "~/.orbstack/ssh/config" ];
+      includes = ["~/.orbstack/ssh/config"];
 
       extraConfig = ''
         Host *
@@ -42,12 +42,12 @@
       '';
 
       matchBlocks = {
-        "github.com" = { user = "git"; };
-        "*.as215207.net" = { user = "admin"; };
-        "barnegat*" = { port = 69; };
-        "ashokan*" = { port = 69; };
-        "*mci*" = { port = 69; };
-        "*.uvm.edu" = { user = "hvantass"; };
+        "github.com" = {user = "git";};
+        "*.as215207.net" = {user = "admin";};
+        "barnegat*" = {port = 69;};
+        "ashokan*" = {port = 69;};
+        "*mci*" = {port = 69;};
+        "*.uvm.edu" = {user = "hvantass";};
         silk = {
           hostname = "w3.uvm.edu";
           user = "hvantass";
