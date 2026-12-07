@@ -76,6 +76,15 @@
   };
 
   programs = {
+    # Prefer post-quantum hybrid KEX; "^" places these at the head of the default list.
+    ssh = {
+      enable = true;
+      extraConfig = ''
+        Host *
+          KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512
+      '';
+    };
+
     zsh = {
       enable = true;
       dotDir = "${config.xdg.configHome}/zsh";
