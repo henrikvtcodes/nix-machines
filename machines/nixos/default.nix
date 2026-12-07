@@ -118,6 +118,8 @@
       settings = {
         PermitRootLogin = "no";
         PasswordAuthentication = false;
+        # Prefer post-quantum hybrid KEX; "^" places these at the head of the default list.
+        KexAlgorithms = "^mlkem768x25519-sha256,sntrup761x25519-sha512";
       };
     };
   };
