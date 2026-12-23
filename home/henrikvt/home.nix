@@ -78,6 +78,23 @@
     # Prefer post-quantum hybrid KEX; "^" places these at the head of the default list.
     ssh = {
       enable = true;
+
+      # home-manager is retiring its implicit defaults; these are the same
+      # values, set explicitly
+      enableDefaultConfig = false;
+      settings."*" = {
+        ForwardAgent = false;
+        AddKeysToAgent = "no";
+        Compression = false;
+        ServerAliveInterval = 0;
+        ServerAliveCountMax = 3;
+        HashKnownHosts = false;
+        UserKnownHostsFile = "~/.ssh/known_hosts";
+        ControlMaster = "no";
+        ControlPath = "~/.ssh/master-%r@%n:%p";
+        ControlPersist = "no";
+      };
+
       extraConfig = ''
         Host *
           KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512
