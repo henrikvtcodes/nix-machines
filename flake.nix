@@ -2,7 +2,7 @@
   description = "nix configuration for my servers + other stuff";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-2411.url = "github:nixos/nixpkgs/nixos-24.11";
 
     unstable.url = "github:nixos/nixpkgs/nixos-unstable";
