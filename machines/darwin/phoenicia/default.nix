@@ -1,5 +1,4 @@
 {
-  config,
   pkgs,
   lib,
   ...
@@ -27,24 +26,22 @@
     packages = with pkgs; [
       nixd
       just
-      kraft
+      # kraft
       uv
       gdu
       diskus
       fnm
-      flyctl
+      # flyctl
       qrcp
       statix
       yt-dlp
-      pipes
-      speedtest-cli
+      # pipes
+      # speedtest-cli
       nmap
-      doggo
+      # doggo
       cmake
       safe-rm
       nh
-      cocoapods
-      fastlane
     ];
   };
 
@@ -96,6 +93,8 @@
       "railway"
       "siderolabs/tap/talosctl"
       "opentofu"
+      "cocoapods"
+      "fastlane"
     ];
     casks = [
       "1password-cli"
