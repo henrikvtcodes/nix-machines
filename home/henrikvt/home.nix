@@ -57,7 +57,6 @@
         unstable.opencode
         cursor-cli
         unstable.stax
-        talosctl
       ];
 
     shellAliases = {

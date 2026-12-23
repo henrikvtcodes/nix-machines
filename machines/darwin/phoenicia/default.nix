@@ -86,8 +86,15 @@
   };
   homebrew = {
     enable = true;
+    taps = [
+      {
+        name = "siderolabs/tap";
+        trusted = true; # equivalent of `brew trust siderolabs/tap`
+      }
+    ];
     brews = [
       "railway"
+      "siderolabs/tap/talosctl"
     ];
     casks = [
       "1password-cli"
