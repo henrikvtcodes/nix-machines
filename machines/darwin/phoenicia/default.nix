@@ -95,6 +95,7 @@
     brews = [
       "railway"
       "siderolabs/tap/talosctl"
+      "opentofu"
     ];
     casks = [
       "1password-cli"
